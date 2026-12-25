@@ -1,0 +1,181 @@
+/* Week 06 · Task 1: Animated Portfolio */
+/* 1. Reusable colors, spacing, and motion */
+:root {
+    --primary: #4caf50;
+    --bg-dark: #0f0f1a;
+    --bg-card: #1a1a2e;
+    --text: #e0e0e0;
+    --muted: #b8becd;
+    --ink: #f8faff;
+    --accent: #a0e9a3;
+    --border: #ffffff24;
+    --radius: 12px;
+    --transition: all 0.3s ease;
+    --space: clamp(16px, 4vw, 40px);
+    --section-space: clamp(48px, 9vw, 92px);
+    --nav-height: 64px;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: var(--bg-dark);
+    color: var(--text);
+    font: 1rem/1.6 system-ui, sans-serif;
+}
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+[id] { scroll-margin-top: calc(var(--nav-height) + 16px); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* 2. Fixed navigation and animated link underlines */
+.portfolio-nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10;
+    min-height: var(--nav-height);
+    padding: 0 var(--space);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: #0f0f1af7;
+    border-bottom: 1px solid var(--border);
+}
+.nav-logo { font-weight: 800; font-size: 1.25rem; color: var(--ink); }
+.nav-logo span { color: var(--primary); }
+.nav-menu { display: flex; gap: clamp(8px, 2.4vw, 28px); list-style: none; padding: 0; margin: 0; }
+.nav-link {
+    display: grid;
+    align-content: center;
+    min-height: 44px;
+    color: var(--muted);
+    font-size: clamp(.75rem, 3.3vw, .95rem);
+    font-weight: 650;
+    transition: color .3s ease;
+}
+.nav-link::after {
+    content: "";
+    height: 2px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s ease;
+}
+.nav-link:is(:hover, :focus-visible) { color: var(--accent); }
+.nav-link:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+
+/* 3. Stagger the hero entrance */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.hero-section {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: calc(var(--nav-height) + 32px) var(--space) 44px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    background: radial-gradient(ellipse at 50% 22%, #24423d, transparent 66%),
+                linear-gradient(145deg, #19252e, var(--bg-dark) 72%);
+}
+.hero-content > * { animation: fadeInUp .65s ease-out both; }
+.hero-greeting { color: var(--accent); font-size: .8rem; font-weight: 750; text-transform: uppercase; letter-spacing: .15em; }
+.hero-name { font-size: clamp(2.65rem, 11vw, 5rem); line-height: 1.05; color: var(--ink); margin: 12px 0; animation-delay: .12s; }
+.hero-role { font-size: clamp(1.05rem, 4vw, 1.35rem); color: var(--accent); animation-delay: .24s; }
+.hero-desc { max-width: 36ch; margin: 16px auto 24px; color: var(--muted); animation-delay: .36s; }
+.hero-actions, .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.hero-actions { animation-delay: .48s; }
+.btn-hero-primary, .btn-hero-secondary, .contact-link, .project-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 16px;
+    font-size: .9rem;
+    font-weight: 700;
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    transition: var(--transition);
+}
+.btn-hero-primary, .project-btn { background: var(--accent); color: #142517; }
+.btn-hero-secondary, .contact-link { color: var(--accent); }
+.btn-hero-primary:is(:hover, :focus-visible), .project-btn:is(:hover, :focus-visible) { background: #c3f4c5; }
+.btn-hero-secondary:is(:hover, :focus-visible), .contact-link:is(:hover, :focus-visible) { background: #a0e9a322; }
+
+/* 4. Responsive skill cards with a scale and glow */
+.skills-section, .projects-section, .contact-section { padding: var(--section-space) var(--space); text-align: center; }
+.section-title { color: var(--ink); font-size: clamp(1.7rem, 6vw, 2.45rem); line-height: 1.15; }
+.section-desc { color: var(--muted); margin: 9px auto 26px; max-width: 50ch; }
+.skills-grid, .projects-grid { display: grid; gap: 14px; max-width: 960px; margin: 0 auto; }
+.skills-grid { grid-template-columns: repeat(auto-fit, minmax(min(132px, 100%), 1fr)); }
+.skill-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 17px 10px;
+    transition: var(--transition);
+}
+.skill-card:hover { transform: scale(1.05); border-color: var(--primary); box-shadow: 0 5px 24px #4caf504d; }
+.skill-icon { color: var(--accent); font: 700 1.25rem/1.9 monospace; }
+.skill-card h3 { font-size: .95rem; margin: 5px 0 3px; }
+.skill-card p { color: var(--muted); font-size: .85rem; }
+
+/* 5. Project overlay, with a visible View link on touchscreens */
+.projects-section { background: #ffffff04; border-block: 1px solid var(--border); }
+.project-card {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, #203735, #26334b);
+}
+.project-image { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+.project-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 12px;
+    background: #0d1423cf;
+    color: var(--ink);
+    opacity: 1;
+    transition: opacity .4s ease;
+}
+.project-overlay p { color: #dce2ef; font-size: .875rem; }
+.project-btn { min-width: 66px; margin-top: 7px; }
+@media (hover: hover) and (pointer: fine) {
+    .project-overlay { opacity: 0; }
+    .project-card:is(:hover, :focus-within) .project-overlay { opacity: 1; }
+    .project-card:is(:hover, :focus-within) .project-image { transform: scale(1.1); }
+}
+@media (min-width: 680px) {
+    .skills-grid, .projects-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+}
+
+/* 6. CSS-only section entrances plus a page-load fallback */
+.skills-section { animation: fadeInUp .65s ease-out .15s both; }
+.projects-section { animation: fadeInUp .65s ease-out .28s both; }
+.contact-section { animation: fadeInUp .65s ease-out .4s both; }
+@supports (animation-timeline: view()) {
+    .skills-section, .projects-section, .contact-section {
+        animation: fadeInUp linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 36%;
+    }
+}
+.portfolio-footer {
+    text-align: center;
+    padding: 18px var(--space);
+    color: var(--muted);
+    font-size: .85rem;
+    border-top: 1px solid var(--border);
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
